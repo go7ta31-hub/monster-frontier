@@ -9,9 +9,9 @@
   html, body { margin: 0; height: 100%; background: #0b0d14; overflow: hidden;
     touch-action: none; -webkit-user-select: none; user-select: none;
     -webkit-touch-callout: none; overscroll-behavior: none; }
-  canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+  canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
     image-rendering: pixelated; image-rendering: crisp-edges; }
-  #touch { position: fixed; inset: 0; pointer-events: none; display: none; }
+  #touch { position: fixed; inset: 0; pointer-events: none; display: none; touch-action: none; }
   #touch.on { display: block; }
   #touch > * { pointer-events: auto; touch-action: none; }
   #pad { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom));
@@ -95,7 +95,7 @@ s.connect(f),f.connect(g),g.connect(this.gain),s.start(t),s.stop(t+.06)},SE:{cur
 function MuA(v){v===0?Mu.setOn(!1):v===1&&Mu.setOn(!0)}
 function uiSE(){if(!Mu.on||!Mu.ctx)return;if(B==="field"&&!(Q&&Q.dialog))return;if(V.pressed("ok"))Mu.se("ok");else if(V.pressed("cancel")||V.pressed("menu"))Mu.se("cancel");else if(V.pressed("up")||V.pressed("down")||V.pressed("left")||V.pressed("right"))Mu.se("cursor")}
 window.addEventListener("keydown",()=>Mu.init()),window.addEventListener("pointerdown",()=>Mu.init()),window.addEventListener("touchstart",()=>Mu.init(),{passive:!0});
-document.addEventListener("visibilitychange",()=>{if(!Mu.ctx)return;if(document.hidden)Mu.ctx.suspend();else if(Mu.on)Mu.ctx.resume()});
+document.addEventListener("visibilitychange",()=>{if(!Mu.ctx)return;if(document.hidden)Mu.ctx.suspend();else if(Mu.on)Mu.ctx.resume()});document.addEventListener("gesturestart",e=>e.preventDefault()),document.addEventListener("gesturechange",e=>e.preventDefault());let _lte=0;document.addEventListener("touchend",e=>{let n=Date.now();n-_lte<=300&&e.preventDefault(),_lte=n},{passive:!1});document.addEventListener("dblclick",e=>e.preventDefault());
 var wi=performance.now();function Ri(i){let e=Math.min(.05,(i-wi)/1e3);wi=i,V.update(),uiSE(),Mu.setTrack(B==="battle"?"battle":B==="title"||B==="story"?"title":Q?Q.region:"title"),F.save();let t=B!=="field"&&B!=="title";t?(F.setTransform(1,0,0,1,0,0),F.fillStyle="#05060c",F.fillRect(0,0,ft.width,ft.height),F.setTransform(Oe,0,0,Oe,Ii*Oe,0),F.beginPath(),F.rect(0,0,qt,bs),F.clip()):F.setTransform(be,0,0,be,0,0),F.imageSmoothingEnabled=!1;let s=t?qt:Mi,r=t?bs:Si;if(B==="title")F.fillStyle="#0b0d14",F.fillRect(0,0,s,r);else if(B==="story")F.fillStyle="#05060c",F.fillRect(0,0,s,r),xs.update(e,V),xs.draw(F,s,r);else if(B==="field")Q.update(e),Q.draw(F,s,r);else if(B==="battle")Be.update(e),Be.draw(F,s,r),Be.done&&xr();else if(B==="party")Ke.update(V),Ke.draw(F,s,r),Ke.closed&&(Ke=null,B="menu");else if(B==="items")Ee.onEvolve=ur,Ee.onUse=ke,Ee.update(V,e),Ee.draw(F,s,r),Ee.closed&&(Ee=null,B="menu");else if(B==="evolve"){if(Ae.update(e,V),Ae.draw(F,s,r),Ae.done){let n=Ae;ct&&n.evolved&&u.items[ct]--,n.evolved&&n.resultId&&(u.seen.add(n.resultId),u.caught.add(n.resultId)),Ae=null,ct=null,ke(),lt==="items"?B=Ee?"items":"menu":Wt(lt)||(B=lt)}}else B==="shop"?(at.update(V,e),at.draw(F,s,r),at.closed&&(at=null,B="field",ke())):B==="quests"?(nt.update(V),nt.draw(F,s,r),nt.closed&&(nt=null,B="menu")):B==="box"?(Ye.update(V),Ye.draw(F,s,r),Ye.closed&&(Ye=null,B="menu")):B==="dex"?(rt.update(V),rt.draw(F,s,r),rt.closed&&(rt=null,B="menu")):B==="chart"?((V.pressed("cancel")||V.pressed("menu")||V.pressed("ok"))&&(B="menu"),mi(F,s,r)):B==="worldmap"?(W2.update(V),W2.draw(F,s,r),W2.closed&&(W2=null,B="menu")):B==="summon"?(Sm.update(V,e),Sm.draw(F,s,r),Sm.closed&&(Sm=null,B=smBack||"menu",smBack=null)):(gr(),vr(s,r));F.restore(),requestAnimationFrame(Ri)}dr();requestAnimationFrame(Ri);})();
 </script>
 </body>
